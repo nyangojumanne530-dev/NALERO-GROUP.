@@ -1,0 +1,12 @@
+{
+  "name": "NALERO GROUP",
+  "tagline": "Ideas, built into working business.",
+  "intro": "Welcome to NALERO GROUP. Tell us what you need, or ask our assistant to help you put it into words.",
+  "about": "NALERO GROUP works with people and organisations who want to turn a plan into something real. We start by listening, agree on what matters, and keep you informed until the work is done.",
+  "steps": [
+    { "title": "Tell us", "text": "Describe your goal, your timing and anything already in place." },
+    { "title": "Agree", "text": "We settle the scope together before any work starts." },
+    { "title": "Deliver", "text": "You see progress as it happens and know what comes next." }
+  ],
+  "contact": { "email": "", "phone": "", "location": "" }
+}
