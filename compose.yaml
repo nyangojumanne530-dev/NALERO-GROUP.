@@ -1,0 +1,13 @@
+# Local development only: Postgres and an S3-compatible store.
+services:
+  db:
+    image: postgres:17
+    environment: { POSTGRES_PASSWORD: localdev, POSTGRES_DB: nalero }
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [db:/var/lib/postgresql/data]
+  storage:
+    image: rustfs/rustfs
+    environment: { RUSTFS_ACCESS_KEY: localdev, RUSTFS_SECRET_KEY: localdev-secret }
+    ports: ["127.0.0.1:9000:9000"]
+    volumes: [files:/data]
+volumes: { db: {}, files: {} }
