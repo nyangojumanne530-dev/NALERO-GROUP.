@@ -27,7 +27,9 @@ li{margin:6px 0}
 form{display:flex;gap:6px;margin-top:8px}
 input{flex:1;min-width:0;padding:12px;border-radius:30px;border:2px solid var(--aqua);font-size:1rem}
 footer{position:fixed;bottom:0;width:100%;background:var(--navy);color:var(--sun);padding:11px 0;font-weight:700}
-.b,.f{position:fixed;pointer-events:none;border-radius:50%}
+.b,.f,.boom{position:fixed;pointer-events:none;border-radius:50%;z-index:2}
+.boom{width:60px;height:60px;margin:-30px;background:radial-gradient(circle,#fff 0 18%,currentColor 40%,transparent 70%);animation:boom .5s ease-out forwards}
+@keyframes boom{from{transform:scale(.2)}to{transform:scale(1.7);opacity:0}}
 .b{bottom:-60px;border:2px solid var(--aqua);background:#fff5;animation:up linear forwards}
 @keyframes up{to{transform:translateY(-115vh)}}
 .f{width:7px;height:7px;animation:pop 1.1s ease-out forwards}
@@ -111,27 +113,35 @@ $('logo').src = document.querySelector('link[rel=icon]').href;
 const tick = () => $('clock').textContent = new Date().toLocaleString('sw-TZ', { timeZone: 'Africa/Dar_es_Salaam', dateStyle: 'full', timeStyle: 'medium' });
 tick(); setInterval(tick, 1000);
 
-// Mapovu na fataki za Mwaka Mpya
+// Mapovu yanapaa kisha yanalipuka kama baruti
 function spark(cls, style, life) {
   const el = document.createElement('i');
   el.className = cls;
   for (const [k, v] of Object.entries(style)) el.style.setProperty(k, v);
   document.body.append(el);
   setTimeout(() => el.remove(), life);
+  return el;
+}
+function burst(x, y) {
+  const colors = ['#ffd23f', '#ff4f81', '#0bb5c9', '#7b2ff7', '#ff7a00'];
+  const color = colors[Math.random() * colors.length | 0];
+  spark('boom', { left: x + 'px', top: y + 'px', color }, 500);
+  for (let i = 0; i < 20; i++) {
+    const a = i / 20 * 2 * Math.PI, d = i % 2 ? 45 : 80;
+    spark('f', { left: x + 'px', top: y + 'px', background: color, '--x': Math.cos(a) * d + 'px', '--y': Math.sin(a) * d + 'px' }, 1100);
+  }
 }
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   setInterval(() => {
-    const s = 10 + Math.random() * 26 + 'px';
-    spark('b', { left: Math.random() * 92 + 'vw', width: s, height: s, 'animation-duration': '7s' }, 7000);
-  }, 900);
-  setInterval(() => {
-    const x = 10 + Math.random() * 80, y = 8 + Math.random() * 40;
-    const color = ['#ffd23f', '#ff4f81', '#0bb5c9', '#7b2ff7'][Math.random() * 4 | 0];
-    for (let i = 0; i < 16; i++) {
-      const a = i / 16 * 2 * Math.PI;
-      spark('f', { left: x + 'vw', top: y + 'vh', background: color, '--x': Math.cos(a) * 70 + 'px', '--y': Math.sin(a) * 70 + 'px' }, 1100);
-    }
-  }, 2200);
+    if (document.hidden) return;
+    const s = 12 + Math.random() * 26 + 'px';
+    const bubble = spark('b', { left: Math.random() * 90 + 'vw', width: s, height: s, 'animation-duration': '7s' }, 7000);
+    setTimeout(() => {
+      const r = bubble.getBoundingClientRect();
+      bubble.remove();
+      burst(r.x + r.width / 2, r.y + r.height / 2);
+    }, 1800 + Math.random() * 3200);
+  }, 700);
 }
 
 let token = '';
