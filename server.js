@@ -32,7 +32,7 @@ function upload(req, res) {
   req.on('data', c => { size += c.length; if (size > 50e6) req.destroy(); else chunks.push(c); });
   req.on('end', () => {
     const b = Buffer.concat(chunks);
-    const ext = b[0] === 0xff && b[1] === 0xd8 ? 'jpg' : b.toString('latin1', 4, 8) === 'ftyp' ? 'mp4' : b.readUInt32BE.length && b.toString('hex', 0, 4) === '1a45dfa3' ? 'webm' : null;
+    const ext = b[0] === 0xff && b[1] === 0xd8 ? 'jpg' : b.toString('latin1', 4, 8) === 'ftyp' ? 'mp4' : b.toString('hex', 0, 4) === '1a45dfa3' ? 'webm' : null;
     if (!ext) return json(res, 400, { error: 'Tumia picha, au video ya MP4/WebM.' });
     const name = crypto.randomBytes(12).toString('hex') + '.' + ext;
     fs.writeFileSync(path.join(DIR, name), b);
